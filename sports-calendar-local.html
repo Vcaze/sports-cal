@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sports Calendar 2026–27</title>
+<style>
+:root{--bg:#ffffff;--sf:#ffffff;--tx:#0f172a;--mu:#64748b;--ln:#e2e8f0;
+--bi:#7c3aed;--bi-t:#fff;--xc:#2563eb;--xc-t:#fff;--bvb:#fde100;--bvb-t:#000;--hb:#f97316;--hb-t:#fff;--dt:#16a34a;--dt-t:#fff;--se1:#006aa7;--se1-t:#fecc02;--se2:#006aa7;--se2-t:#fecc02;--tik:#dc2626;--tik-t:#fff;--jun:#ec4899;--jun-t:#fff;--ten:#84cc16;--ten-t:#1a2e05;
+--acc:#0891b2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:none;width:100%;margin:0 auto;padding:20px 2vw 28px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.nav{display:flex;gap:10px;align-items:center}
+.nav b{min-width:210px;text-align:center;font-size:26px;font-weight:800;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:#fff;border:1px solid var(--ln);border-radius:999px;padding:7px 16px;font-weight:600;box-shadow:0 1px 2px rgba(15,23,42,.06);transition:.15s}
+.btn:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+#pv,#nx{width:40px;height:40px;padding:0;font-size:22px;line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:2px solid var(--c);border-radius:999px;padding:6px 14px;background:var(--c);color:var(--ct);display:flex;gap:7px;align-items:center;font-weight:700;box-shadow:0 2px 6px color-mix(in srgb,var(--c) 35%,transparent);transition:.15s}
+.chip small{font-weight:600;opacity:.85}
+.chip.off{background:#fff;color:var(--mu);border-color:var(--ln);box-shadow:none}
+.chip.off small{opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--ln);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 30px rgba(15,23,42,.08)}
+.dow{padding:10px 6px;text-align:center;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--acc)}
+.day{min-height:150px;padding:6px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);display:flex;flex-direction:column;gap:3px;cursor:pointer;min-width:0;transition:background .12s}
+.day:nth-child(7n){border-right:0}
+.day:nth-child(7n+6),.day:nth-child(7n){background:#f8fafc}
+.day:hover{background:color-mix(in srgb,var(--acc) 10%,#fff)}
+.day.out{opacity:.4}
+.day.sel{background:color-mix(in srgb,var(--acc) 10%,#fff);box-shadow:inset 0 0 0 3px var(--acc)}
+.day .n{font-size:13px;font-weight:600;color:var(--mu);display:flex;justify-content:space-between}
+.day.today .n span{background:var(--acc);color:#fff;border-radius:999px;padding:1px 8px}
+.ic{display:inline-block;width:1.2em;height:.9em;vertical-align:-.1em;margin-right:4px;font-style:normal;line-height:1}
+.ib{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:50%;background:#fff;color:var(--c);margin-right:6px;vertical-align:middle;flex:none;box-shadow:0 0 0 1px rgba(15,23,42,.12);font-size:.85em}
+.ib .ic{margin:0;height:auto}
+.ib svg.ic{width:1.1em;height:.8em}
+.chip .ib{font-size:1em}.pill .ib{width:1.45em;height:1.45em;font-size:.8em;margin-right:5px}
+.pill{border:0;background:var(--c);display:flex!important;align-items:center;color:var(--ct);text-align:left;font-size:12px;font-weight:600;line-height:1.3;padding:3px 7px;border-radius:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;width:100%}
+.more{font-size:11px;font-weight:600;color:var(--mu)}
+.dots{display:none}
+#det{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(440px,92vw);max-height:78vh;overflow:auto;z-index:50;background:linear-gradient(160deg,#0f172a,#1e293b);color:#fff;border:3px solid var(--acc);border-radius:22px;padding:18px 22px;box-shadow:0 0 0 7px rgba(8,145,178,.35),0 30px 80px rgba(2,6,23,.65)}
+#det.open{display:block}
+.x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.1);font-size:24px;line-height:1;color:#e2e8f0}
+.x:hover{background:var(--acc);color:#fff}
+#det h2{font-size:18px;font-weight:800;margin:0 40px 10px 0;color:#fff}
+.ev{display:flex;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.14)}
+.ev:first-of-type{border-top:0}
+.bar{width:5px;border-radius:3px;background:var(--c);flex:none}
+.ev small{color:#94a3b8;display:block}
+.t{min-width:46px;font-variant-numeric:tabular-nums;font-weight:700;color:#cbd5e1}
+footer{color:var(--mu);font-size:12px;margin-top:20px}
+footer a{color:var(--acc)}
+.er{border:1px solid #0f172a;background:#f1f5f9;border-radius:12px;padding:9px 14px;margin-bottom:8px;font-size:14px}
+@media(max-width:700px){main{padding:12px}.day{min-height:62px}.pill{display:none}.dots{display:flex;flex-wrap:wrap;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--c)}.more{display:none}.nav b{min-width:140px;font-size:20px}}
+
+#mob{display:none}
+.mtop{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.mtop>button{width:42px;height:42px;border:1px solid var(--ln);border-radius:50%;background:#fff;font-size:24px;line-height:1;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.mtitle{flex:1;text-align:center}
+.mtitle b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.mtitle small{color:var(--mu);font-weight:600}
+.mtoday{border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;padding:6px 14px;margin:0 auto 10px;display:block}
+.strip{display:flex;gap:4px;margin-bottom:14px}
+.sd{flex:1;min-width:0;border:0;border-radius:14px;background:#f1f5f9;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mu);font-weight:600}
+.sd span{font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.sd b{font-size:17px;color:var(--tx)}
+.sd.tdy b{color:var(--acc)}
+.sd.on{background:var(--acc);color:#fff;box-shadow:0 4px 12px rgba(8,145,178,.4)}
+.sd.on b,.sd.on.tdy b{color:#fff}
+.dd{display:flex;gap:2px;height:6px;margin-top:2px}
+.dd s{width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px #fff}
+.mg{background:#fff;border:1px solid var(--ln);border-radius:16px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+.mg h3{margin:0;padding:9px 12px;background:var(--c);color:var(--ct);font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px}
+.mg h3 .ic{margin:0}
+.mr{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid var(--ln)}
+.mg h3+.mr{border-top:0}
+.mt{width:46px;flex:none;text-align:center;font-size:13px;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
+.mm{flex:1;min-width:0;font-weight:600}
+.mm .tm,.mm .tt{white-space:normal;overflow-wrap:anywhere}
+.mm small{display:block;color:var(--mu);font-weight:500;font-size:12px;margin-top:2px}
+.ms{display:flex;flex-direction:column;gap:2px;text-align:right;font-weight:800;min-width:20px}
+.mempty{text-align:center;color:var(--mu);padding:40px 10px}
+.mempty b{display:block;font-size:17px;color:var(--tx);margin-bottom:4px}
+.mempty button{margin-top:14px;border:0;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;padding:9px 18px}
+@keyframes slL{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes slR{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.mlist.sl1{animation:slL .22s ease-out}.mlist.sl2{animation:slR .22s ease-out}
+@media(max-width:700px){header,.chips,.grid,#det{display:none!important}#mob{display:block;min-height:70vh;touch-action:pan-y}main{padding:14px 12px 24px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="nav"><button class="btn" id="pv" aria-label="Previous month">‹</button><b id="mt"></b><button class="btn" id="nx" aria-label="Next month">›</button><button class="btn" id="td">Today</button></div></header>
+<div class="chips" id="chips"></div>
+<div id="err"></div>
+<div class="grid" id="g"></div>
+<section id="det"></section>
+<div id="mob"></div>
+<footer>Times are Swedish time: football, darts and the World Juniors are converted from the time zone Wikipedia gives (for the juniors, its stated local time, UTC−6), and handball times are shown as listed there. Swedish handball games are marked ★, and games without a listed start time show as all-day. A “✕ failed” label on a filter and a warning box above the calendar mean a fetch failed. Biathlon and cross-country (World Cups and World Championships, “WCh”), Timrå IK’s SHL games and the tennis Grand Slam dates are saved in this file as of 3 Dec 2026 and are not fetched, so they don’t update by themselves.
+<p style="margin:10px 0 2px"><b>Fetched live every time this file is opened</b></p><ul id="src" style="margin:0;padding-left:18px"></ul>
+<p style="margin:10px 0 2px"><b>Saved in this file, not fetched</b></p><ul id="emb" style="margin:0;padding-left:18px"></ul></footer>
+</main>
+<script>
+const RIFLE='<svg class="ic" viewBox="0 0 24 10" aria-hidden="true"><path fill="currentColor" d="M0 3.5 5 3.5 8 1 11 1 11 2.5 23 2.5 23 4.5 11 4.5 9 8.5 6.5 8.5 5.5 5.5 0 5.5Z"/></svg>';
+const IC={bi:RIFLE,xc:'<span class="ic">🎿</span>',bvb:'<span class="ic">⚽</span>',hb:'<span class="ic">🤾</span>',dt:'<span class="ic">🎯</span>',se1:'<span class="ic">⚽</span>',se2:'<span class="ic">⚽</span>',tik:'<svg class="ic" viewBox="0 0 24 16" aria-hidden="true"><ellipse cx="12" cy="11" rx="10" ry="4.5" fill="#111827"/><rect x="2" y="6" width="20" height="5" fill="#111827"/><ellipse cx="12" cy="6" rx="10" ry="4.5" fill="#4b5563"/></svg>',jun:'<span class=\"ic\">🏒</span>',ten:'<span class=\"ic\">🎾</span>'};
+const C={bi:['Biathlon','--bi'],xc:['Cross-country','--xc'],bvb:['Dortmund','--bvb'],hb:['Handball','--hb'],dt:['Darts','--dt'],se1:['Sweden men','--se1'],se2:['Sweden women','--se2'],tik:['Timrå IK','--tik'],jun:['World Juniors','--jun'],ten:['Tennis','--ten']};
+const E=[];
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MIN=2026*12+8,MAX=2027*12+11;
+const ST0=0;const on={bi:1,xc:1,bvb:1,hb:1,dt:1,se1:1,se2:1,tik:1,jun:1,ten:1};
+const pad=n=>String(n).padStart(2,'0');
+const key=(y,m,d)=>y+'-'+pad(m+1)+'-'+pad(d);
+const now=new Date(),tk=key(now.getFullYear(),now.getMonth(),now.getDate());
+let cur=Math.min(MAX,Math.max(MIN,now.getFullYear()*12+now.getMonth()));
+let sel=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function chips(){$('chips').innerHTML=Object.entries(C).map(([k,v])=>`<button class="chip ${on[k]?'':'off'}" data-k="${k}" style="--c:var(${v[1]});--ct:var(${v[1]}-t)"><span class="ib">${IC[k]}</span>${v[0]}<small>${Object.keys(ST).filter(s=>(SRC[s]?.cat||s)===k).map(s=>ST[s]).join(' · ')}</small></button>`).join('')}
+function evs(d){return E.filter(e=>e.d===d&&on[e.c])}
+function render(){
+const y=Math.floor(cur/12),m=cur%12;$('mt').textContent=MN[m]+' '+y;
+$('pv').disabled=cur<=MIN;$('nx').disabled=cur>=MAX;
+const first=(new Date(y,m,1).getDay()+6)%7,start=new Date(y,m,1-first);
+let h=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dow">${x}</div>`).join('');
+for(let i=0;i<42;i++){const dt=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+if(i>=35&&dt.getMonth()!==m)break;
+const k=key(dt.getFullYear(),dt.getMonth(),dt.getDate()),ev=evs(k),out=dt.getMonth()!==m;
+h+=`<div class="day${out?' out':''}${k===sel?' sel':''}${k===tk?' today':''}" data-d="${k}"><div class="n"><span>${dt.getDate()}</span></div>`+
+ev.slice(0,5).map(e=>`<span class="pill" style="--c:var(${C[e.c][1]});--ct:var(${C[e.c][1]}-t)"><span class="ib">${IC[e.c]}</span>${e.t?e.t+' ':''}${esc(e.n)}</span>`).join('')+
+(ev.length>5?`<span class="more">+${ev.length-5} more</span>`:'')+
+`<div class="dots">${ev.map(e=>`<i style="--c:var(${C[e.c][1]})"></i>`).join('')}</div></div>`}
+$('g').innerHTML=h;detail()}
+function detail(){const box=$('det');
+if(!sel){box.className='';box.innerHTML='';return}
+const ev=evs(sel),dt=new Date(sel+'T12:00:00'),wd=dt.getDay();
+box.className='open';
+const cell=document.querySelector('.day[data-d="'+sel+'"]');
+if(cell){const r=cell.getBoundingClientRect(),cx=(r.left+r.width/2)/innerWidth,cy=(r.top+r.height/2)/innerHeight;
+let L=50,T=50;if(cx<.38){L=68}else if(cx>.62){L=32}else if(cy<.5){T=66}else{T=34}
+box.style.left=L+'%';box.style.top=T+'%'}
+box.innerHTML=`<button class="x" aria-label="Close">×</button><h2>${dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h2>`+
+(ev.length?ev.map(e=>`<div class="ev" style="--c:var(${C[e.c][1]})"><span class="bar"></span><span class="t">${e.t||'all day'}</span><div><span class="ib">${IC[e.c]}</span>${esc(e.n)}<small>${C[e.c][0]}${e.p?' · '+esc(e.p):''}</small></div></div>`).join(''):'<p style="color:var(--mu)">No events this day.</p>')}
+$('det').onclick=e=>{if(e.target.closest('.x')){sel=null;render()}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;render()}});
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;on[b.dataset.k]^=1;chips();render()};
+$('g').onclick=e=>{const d=e.target.closest('.day');if(!d)return;sel=sel===d.dataset.d?null:d.dataset.d;render()};
+$('pv').onclick=()=>{cur--;render()};$('nx').onclick=()=>{cur++;render()};
+$('td').onclick=()=>{cur=Math.min(MAX,Math.max(MIN,now.getFullYear()*12+now.getMonth())); render()};
+/* ===== Everything is loaded live from Wikipedia. No built-in data. ===== */
+const W=t=>'https://en.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_'));
+const SRC={
+bvb:{page:"2026–27 Borussia Dortmund season",type:'match',label:'Wikipedia: 2026–27 Borussia Dortmund season'},
+hb:{page:"2026 European Women's Handball Championship",type:'match',only:/Sweden/,star:1,sub:"women's Euro",pre:"Women’s Euro",label:"Wikipedia: 2026 European Women's Handball Championship"},
+hbm:{cat:'hb',page:"2027 World Men's Handball Championship",type:'match',only:/Sweden/,star:1,sub:"men's World Championship",pre:"Men’s World Championship",label:"Wikipedia: 2027 World Men's Handball Championship"},
+dt:{page:"2027 PDC World Darts Championship",type:'darts',only:/Vicky Pruim|Anton [ÖO]stlund|Daniel Larsson|Jeffrey de Graaf|Kevin Doets/i,mayBeEmpty:1,label:'Wikipedia: 2027 PDC World Darts Championship'},
+se1:{page:"Sweden men's national football team",type:'match',mayBeEmpty:1,label:"Wikipedia: Sweden men's national football team"},
+jun:{page:"2027 World Junior Ice Hockey Championships",type:'hockey',only:/Sweden/,label:'Wikipedia: 2027 World Junior Ice Hockey Championships'},
+se2:{page:"Sweden women's national football team",type:'match',label:"Wikipedia: Sweden women's national football team"}};
+for(const k in SRC)if(SRC[k].page)SRC[k].url=W(SRC[k].page);
+/* Edit page titles / urls / player names above if a source needs changing. */
+const ST={},ERR={};
+const MI={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const MR='(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?';
+const R1=new RegExp('(\\d{1,2})(?:st|nd|rd|th)?\\s+'+MR+'(?:,?\\s*(20\\d\\d))?','i');
+const R2=new RegExp(MR+'\\s+(\\d{1,2})(?:st|nd|rd|th)?(?:,?\\s*(20\\d\\d))?','i');
+function pd(s,yr){let m=s.match(R1),d,mo,y;
+if(m){d=+m[1];mo=MI[m[2].toLowerCase().slice(0,3)];y=m[3]}else if(m=s.match(R2)){mo=MI[m[1].toLowerCase().slice(0,3)];d=+m[2];y=m[3]}else return null;
+if(d<1||d>31)return null;y=y?+y:(yr?+yr:(mo>=11?2026:2027));return y+'-'+pad(mo)+'-'+pad(d)}
+const cl=s=>String(s||'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+const inWin=d=>d>='2026-11-01'&&d<='2027-12-31';
+/* time with UTC offset (as on football boxes) -> Swedish/Central European time */
+function getTime(d,s){let m=s.match(/(\d{1,2}):(\d{2})\s*UTC\s*([+−-])\s*(\d{1,2})/);
+if(m){const off=(m[3]==='+'?1:-1)*+m[4],[Y,M,D]=d.split('-').map(Number),u=new Date(Date.UTC(Y,M-1,D,+m[1]-off,+m[2]));
+const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(u).map(x=>[x.type,x.value]));
+return{d:p.year+'-'+p.month+'-'+p.day,t:p.hour+':'+p.minute}}
+m=s.match(/\b(\d{1,2}):(\d{2})\b/);return{d,t:m?pad(+m[1])+':'+m[2]:''}}
+const DISC=/\bkm\b|sprint|relay|skiathlon|\bSPR\b|\bPUR\b|\bIND\b|\bMSS\b/i;
+function fmtEv(s){return cl(s).replace(/\bIND\b/g,'Individual').replace(/\bSPR\b/g,'Sprint').replace(/\bPUR\b/g,'Pursuit').replace(/\bMSS\b/g,'Mass start')
+.replace(/\bF\b/g,'Free').replace(/\bC\b/g,'Classic').replace(/(\d)\s*[x×]\s*(\d)/g,'$1×$2').replace(/\s*[–-]\s*/g,' ')}
+function parseSki(doc,k){const out=[];let head='',cal=0;
+doc.querySelectorAll('h2,h3,h4,table').forEach(el=>{
+if(/^H\d$/.test(el.tagName)){head=cl(el.textContent);return}
+const rows=[...el.rows||[]];if(!rows.length)return;const hd=cl(rows[0].textContent);
+if(!(/^(No\.|#)/.test(hd)&&/Date/.test(hd)&&/Place/.test(hd)))return;
+const hasDisc=/Discipline/.test(hd);let g='',ev0='',sub='',skip=false,team=false;
+if(/^No\./.test(hd)&&hasDisc)g=cal++===0?'Men':'Women';
+else{if(/Mixed/i.test(head))g='';else if(/7\.5/.test(head))g='Men';else if(/\b6 km/.test(head))g='Women';ev0=head}
+rows.slice(1).forEach(tr=>{
+const c=[...tr.cells].map(x=>cl(x.textContent)),ne=c.filter(Boolean);
+if(ne.length<=1){const t=ne[0]||'';
+if(/World Championships|Ski Championships/i.test(t)){skip=true;return}
+if(/Overall/i.test(t))return;
+if(/^Men/i.test(t)){g='Men';sub='';ev0='';team=/Team/i.test(t)}else if(/^Women/i.test(t)){g='Women';sub='';ev0='';team=/Team/i.test(t)}else{g='';sub=t;ev0='';team=false}
+return}
+const i=c.findIndex(x=>/^\d{1,2} [A-Za-z]+ 20\d\d$/.test(x));if(i<0)return;
+if(/WCH/.test(c.join(' ')))skip=true;else if(/^\d+$/.test(c[0])||c[0]==='TdS')skip=false;
+if(skip)return;
+const disc=c.slice(i+1).find(x=>DISC.test(x))||'';let s=fmtEv(disc||ev0||sub);if(!s)return;if(team&&!/relay|team/i.test(s))s='Team '+s;
+const pre=g?g+' ':(/mixed/i.test(sub)&&!/mixed/i.test(s)?'Mixed ':'');
+out.push({c:k,d:pd(c[i]),t:'',n:(/mixed/i.test(s)?'':pre)+s,p:''})})});
+return out}
+function parseMatch(doc,k){const out=[];let head='',yr='';
+doc.querySelectorAll('h2,h3,h4,table.vevent,table,.footballbox').forEach(el=>{
+if(/^H\d$/.test(el.tagName)){head=cl(el.textContent);if(/^20\d\d$/.test(head))yr=head;return}
+const rows=[...el.rows||[]];
+if(el.tagName==='TABLE'&&rows.length){const r0=[...rows[0].cells];
+if(el.classList.contains('vevent')&&r0.length>=4){ /* football box */
+const f=r0[0],sp=f.querySelector('span'),d0=pd(cl(sp?sp.textContent:f.textContent),yr);if(!d0)return;
+const sc=cl(r0[2].textContent),rest=cl(rows[1]?rows[1].textContent:'')+' '+cl(r0[4]?.textContent||''),tm=getTime(d0,rest);
+out.push({c:k,d:tm.d,t:tm.t,n:(cl(r0[1].textContent)+' '+(/^v$/i.test(sc)?'v':sc)+' '+cl(r0[3].textContent)).slice(0,90),
+p:[cl(f.querySelector('small')?.textContent),cl(r0[4]?.textContent).replace(/^show\s*/i,'')].filter(Boolean).join(' · ')});return}
+const f=cl(r0[0]?.textContent||'');
+if(r0.length>=4&&/^\d{1,2}\s+[A-Za-z]+\s+20\d\d\s*\d{1,2}:\d{2}/.test(f)){ /* plain match table (handball, darts) */
+out.push({c:k,d:pd(f),t:(f.match(/(\d{1,2}):(\d{2})/)||[]).slice(0,1)[0]?pad(+f.match(/(\d{1,2}):/)[1])+':'+f.match(/:(\d{2})/)[1]:'',
+n:(cl(r0[1].textContent)+' v '+cl(r0[3].textContent)).slice(0,90),p:[head,cl(r0[4]?.textContent)].filter(Boolean).join(' · ')});return}}
+if(el.classList.contains('footballbox')){const q=s=>cl(el.querySelector(s)?.textContent),d=pd(q('.fdate'),yr);if(!d)return;
+const tm=getTime(d,q('.ftime'));out.push({c:k,d:tm.d,t:tm.t,n:(q('.fhome')+' – '+q('.faway')).slice(0,90),p:head})}});
+return out}
+function parseDarts(doc,k){const out=[];
+doc.querySelectorAll('table.wikitable').forEach(tb=>{const rows=[...tb.rows];if(!rows.length||!/session/i.test(rows[0].textContent))return;
+const tm=cl(rows[0].textContent).match(/\((\d{1,2}):(\d{2})\s*GMT\)/);if(!tm)return;
+const d=pd(cl(tb.closest('.hidden-begin')?.querySelector('.hidden-title')?.textContent));if(!d)return;
+let round='';
+rows.slice(1).forEach(tr=>{const c=[...tr.cells].map(x=>cl(x.textContent));if(!/^\d{2}$/.test(c[0]))return;
+let r=c.slice(1);if(/^\d$/.test(r[0])){round=r[0];r=r.slice(1)}
+const p1=r[0],sc=r[1],p2=r[2];if(!p1||!p2)return;
+const t=getTime(d,tm[1]+':'+tm[2]+' UTC+0');
+out.push({c:k,d:t.d,t:t.t,n:p1+' '+(sc?sc:'v')+' '+p2,p:'World Championship · Round '+round})})});
+return out}
+function parseHockey(doc,k){const out=[],tz=cl(doc.body.textContent).match(/All times are local[^(]*\(\s*UTC\s*([−-])\s*(\d+)/),off=tz?tz[1]+tz[2]:'−6';let head='';
+doc.querySelectorAll('h2,h3,h4,table.vevent').forEach(el=>{
+if(/^H\d$/.test(el.tagName)){head=cl(el.textContent);return}
+const r0=[...(el.rows[0]?.cells||[])];if(r0.length<4)return;
+const fs=cl(r0[0].textContent),d=pd(fs);if(!d)return;
+const t=fs.match(/(\d{1,2}):(\d{2})\s*([ap]m)/i);let tm={d,t:''};
+if(t)tm=getTime(d,pad(+t[1]%12+(/pm/i.test(t[3])?12:0))+':'+t[2]+' UTC'+off);
+const sc=cl(r0[2].textContent);
+out.push({c:k,d:tm.d,t:tm.t,n:(cl(r0[1].textContent)+' '+(!sc||/^v$/i.test(sc)?'v':sc)+' '+cl(r0[3].textContent)).slice(0,90),p:[head,cl(r0[4]?.textContent)].filter(Boolean).join(' · ')})});
+return out}
+function parseWiki(html,k,cfg){const doc=new DOMParser().parseFromString(html,'text/html');
+let out=cfg.type==='ski'?parseSki(doc,k):cfg.type==='darts'?parseDarts(doc,k):cfg.type==='hockey'?parseHockey(doc,k):parseMatch(doc,k);
+return out.filter(e=>e.d&&inWin(e.d)&&(!cfg.only||cfg.only.test(e.n))).map(e=>(cfg.star?{...e,n:e.n.replace(/Sweden/g,'★ Sweden')}:e))}
+const srt=()=>E.sort((a,b)=>(a.d+(a.t||'00')).localeCompare(b.d+(b.t||'00')));
+const nm=k=>C[SRC[k]?.cat||k][0]+(SRC[k]?.sub?' ('+SRC[k].sub+')':'');
+function errs(){$('err').innerHTML=Object.keys(ERR).map(k=>`<div class="er">⚠ <b>${esc(nm(k))}</b> ${(ST[k]||'')[0]==='⚠'?'is using a fallback:':'could not be loaded:'} ${esc(ERR[k])}</div>`).join('')}
+/* ---- downloading: direct first, then public CORS proxies (most sites block direct requests from a local file) ---- */
+async function getText(url){const errs=[];
+for(const f of [...(location.protocol.startsWith('http')?[u=>'/proxy?url='+encodeURIComponent(u)]:[]),u=>u]){try{const r=await fetch(f(url));if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(t.length<500)throw new Error('empty response');return t}catch(e){errs.push(e.message)}}
+throw new Error('could not download '+url+' ('+errs.join('; ')+')')}
+const SEfmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function toSE(iso){const p=Object.fromEntries(SEfmt.formatToParts(new Date(iso)).map(x=>[x.type,x.value]));return{d:p.year+'-'+p.month+'-'+p.day,t:p.hour+':'+p.minute}}
+const HDOC=h=>new DOMParser().parseFromString(h,'text/html');
+async function wikiEv(k,cfg){let j;
+try{const r=await fetch('https://en.wikipedia.org/w/api.php?action=parse&redirects=1&prop=text&format=json&formatversion=2&origin=*&page='+encodeURIComponent(cfg.page));
+if(!r.ok)throw new Error('HTTP '+r.status);j=await r.json()}catch(e){throw new Error('request failed ('+e.message+'). Are you offline?')}
+if(!j.parse)throw new Error('Wikipedia page “'+cfg.page+'” was not found.');
+return parseWiki(j.parse.text,k,cfg)}
+async function load(k){
+ST[k]='loading…';chips();
+try{
+let ev,warn='';
+if(SRC[k].run){try{ev=await SRC[k].run()}catch(e){if(!SRC[k].fb)throw e;
+try{ev=await wikiEv(k,SRC[k].fb)}catch(e2){throw new Error(SRC[k].label+' failed ('+e.message+') and the Wikipedia fallback failed too ('+e2.message+')')}
+warn='The live source ('+SRC[k].label+') could not be downloaded from a plain HTML file (the site blocks it). Showing Wikipedia instead'+(k==='bi'||k==='xc'?', which has no start times.':'.')}}
+else ev=await wikiEv(k,SRC[k]);
+warn=warn||ev.warn||'';ev=ev.map(e=>({...e,c:SRC[k].cat||k,s:k,p:SRC[k].pre?SRC[k].pre+(e.p?' · '+e.p:''):e.p})).filter(e=>e.d&&inWin(e.d)&&(!SRC[k].only||SRC[k].only.test(e.n)));
+for(let i=E.length-1;i>=0;i--)if(E[i].s===k)E.splice(i,1);
+if(!ev.length){if(SRC[k].mayBeEmpty){ST[k]='no games listed yet';delete ERR[k]}
+else throw new Error('the source loaded but no matching events were found (the page layout may have changed).')}
+else{const seen=new Set();ev=ev.filter(e=>{const id=e.c+e.d+e.t+e.n;if(seen.has(id))return false;seen.add(id);return true});
+E.push(...ev);srt();ST[k]='✓ '+ev.length;if(warn){ERR[k]=warn;ST[k]='⚠ '+ev.length}else delete ERR[k]}
+}catch(err){ST[k]='✕ failed';ERR[k]=err.message}
+chips();errs();render()}
+const EMB={"bi": "#World Cup\n11-26 17:10 Men 20 km Individual\n11-27 17:10 Women 15 km Individual\n11-28 14:10 Single Mixed Relay\n11-28 16:15 Mixed Relay\n11-29 14:00 Men 10 km Sprint\n11-29 17:15 Women 7.5 km Sprint\n12-04 11:25 Women 7.5 km Sprint\n12-04 14:15 Men 10 km Sprint\n12-05 12:15 Women 10 km Pursuit\n12-05 14:30 Men 12.5 km Pursuit\n12-06 11:30 Women 4×6 km Relay\n12-06 14:15 Men 4×7.5 km Relay\n12-10 14:15 Women 7.5 km Sprint\n12-11 14:15 Men 10 km Sprint\n12-12 12:15 Women 10 km Pursuit\n12-12 14:45 Men 12.5 km Pursuit\n12-13 12:15 Women 12.5 km Mass Start\n12-13 14:45 Men 15 km Mass Start\n01-02 11:25 Men 10 km Sprint\n01-02 14:10 Women 7.5 km Sprint\n01-03 11:35 Men 4×7.5 km Relay\n01-03 14:15 Women 4×6 km Relay\n01-06 14:15 Women 4×6 km Relay\n01-07 14:15 Men 4×7.5 km Relay\n01-08 14:15 Women 7.5 km Sprint\n01-09 12:00 Men 10 km Sprint\n01-10 12:00 Women 10 km Pursuit\n01-10 14:45 Men 12.5 km Pursuit\n01-14 14:15 Men 20 km Individual\n01-15 14:15 Women 15 km Individual\n01-16 11:45 Single Mixed Relay\n01-16 14:30 Mixed Relay\n01-17 12:45 Men 15 km Mass Start\n01-17 15:00 Women 12.5 km Mass Start\n01-21 16:30 Women 7.5 km Sprint\n01-22 16:30 Men 10 km Sprint\n01-23 14:45 Women 12.5 km Mass Start\n01-23 17:00 Men 4×7.5 km Relay\n01-24 14:35 Women 4×6 km Relay\n01-24 17:10 Men 15 km Mass Start\n03-04 14:45 Men 10 km Sprint\n03-05 14:10 Women 7.5 km Sprint\n03-06 13:45 Men 12.5 km Pursuit\n03-06 16:00 Women 10 km Pursuit\n03-07 12:45 Men 4×7.5 km Relay\n03-07 15:50 Women 4×6 km Relay\n03-11 16:10 Women 15 km Individual\n03-12 16:10 Men 20 km Individual\n03-13 14:30 Single Mixed Relay\n03-13 17:10 Mixed Relay\n03-14 14:30 Women 12.5 km Mass Start\n03-14 17:10 Men 15 km Mass Start\n03-18 16:30 Men 10 km Sprint\n03-19 16:30 Women 7.5 km Sprint\n03-20 14:45 Men 12.5 km Pursuit\n03-20 17:00 Women 10 km Pursuit\n03-21 13:30 Men 15 km Mass Start\n03-21 16:00 Women 12.5 km Mass Start\n#World Championships\n02-10 16:10 WCh: Mixed Relay 2×6 km + 2×7.5 km\n02-12 16:30 WCh: Men 10 km Sprint\n02-13 17:00 WCh: Women 7.5 km Sprint\n02-14 16:05 WCh: Men 12.5 km Pursuit\n02-14 18:30 WCh: Women 10 km Pursuit\n02-16 17:10 WCh: Single Mixed Relay\n02-17 17:10 WCh: Men 20 km Individual\n02-18 17:10 WCh: Women 15 km Individual\n02-19 17:30 WCh: Men Relay 4×7.5 km\n02-20 17:30 WCh: Women Relay 4×6 km\n02-21 15:45 WCh: Men 15 km Mass Start\n02-21 18:10 WCh: Women 12.5 km Mass Start", "xc": "#World Cup\n11-27 10:30 Women 10 km Classic\n11-27 13:15 Men 10 km Classic\n11-28 08:45 Men & Women Sprint Classic · qualification\n11-28 11:15 Men & Women Sprint Classic · final\n11-29 10:00 Men 20 km Mass Start Free\n11-29 11:55 Women 20 km Mass Start Free\n12-04 09:30 Women 10 km Classic\n12-04 12:15 Men 10 km Classic\n12-05 10:15 Men & Women Sprint Free · qualification\n12-05 12:45 Men & Women Sprint Free · final\n12-06 10:30 Men 20 km Skiathlon\n12-06 12:30 Women 20 km Skiathlon\n12-11 16:00 Men & Women Team Sprint Free · qualification\n12-11 18:00 Men & Women Team Sprint Free · final\n12-12 14:45 Men & Women Sprint Free · qualification\n12-12 18:00 Men & Women Sprint Free · final\n12-13 11:00 Women 5 km Heat Mass Start Free\n12-13 14:00 Men 5 km Heat Mass Start Free\n01-01 11:45 Men & Women Sprint Free · qualification\n01-01 14:15 Men & Women Sprint Free · final\n01-02 10:15 Women 20 km Mass Start Classic\n01-02 14:15 Men 20 km Mass Start Classic\n01-03 13:15 Women 15 km Pursuit Free\n01-03 15:30 Men 15 km Pursuit Free\n01-05 13:15 Men 15 km Mass Start Classic\n01-05 15:40 Women 15 km Mass Start Classic\n01-06 13:00 Women 5 km Heat Mass Start Free\n01-06 15:30 Men 5 km Heat Mass Start Free\n01-08 13:00 Women 15 km Skiathlon\n01-08 15:30 Men 15 km Skiathlon\n01-09 12:30 Men & Women Sprint Free · qualification\n01-09 15:00 Men & Women Sprint Free · final\n01-10 12:35 Women 10 km Mass Start Free\n01-10 15:40 Men 10 km Mass Start Free\n01-22 15:00 4×5 km Mixed Relay\n01-23 12:45 Men & Women Sprint Free · qualification\n01-23 15:15 Men & Women Sprint Free · final\n01-24 11:20 Men 20 km Mass Start Free\n01-24 14:30 Women 20 km Mass Start Free\n01-29 13:00 Men 10 km Free\n01-29 14:45 Women 10 km Free\n01-30 11:45 Men & Women Sprint Free · qualification\n01-30 14:15 Men & Women Sprint Free · final\n01-31 10:00 Men 20 km Mass Start Classic\n01-31 12:00 Women 20 km Mass Start Classic\n02-12 15:30 Men & Women Sprint Classic · qualification\n02-12 18:00 Men & Women Sprint Classic · final\n02-13 11:00 Men 20 km Skiathlon\n02-13 14:00 Women 20 km Skiathlon\n02-14 12:00 Women 10 km Classic\n02-14 14:40 Men 10 km Classic\n03-13 10:30 Men 50 km Mass Start Classic\n03-14 11:30 Women 50 km Mass Start Classic\n03-16 13:45 Men & Women Sprint Classic · qualification\n03-16 16:15 Men & Women Sprint Classic · final\n03-19 11:45 Men 10 km Free\n03-19 14:00 Women 10 km Free\n03-20 10:15 Men & Women Sprint Free · qualification\n03-20 12:45 Men & Women Sprint Free · final\n03-21 12:00 Men 20 km Mass Start Classic\n03-21 14:30 Women 20 km Mass Start Classic\n#World Championships\n02-24 13:00 WCh: Women 7.5 km Classic · qualification race, no medal\n02-24 15:00 WCh: Men 7.5 km Classic · qualification race, no medal\n02-25 14:15 WCh: Men & Women Sprint\n02-27 14:00 WCh: Men 20 km Skiathlon\n02-28 14:00 WCh: Women 20 km Skiathlon\n03-02 13:15 WCh: Men 10 km Classic\n03-02 15:45 WCh: Women 10 km Classic\n03-03 14:15 WCh: Men & Women Team Sprint\n03-04 13:15 WCh: Men Relay 4×7.5 km\n03-05 15:30 WCh: Women Relay 4×7.5 km\n03-06 11:30 WCh: Men 50 km\n03-07 13:00 WCh: Women 50 km","tik":"#SHL · Saab Arena\n09-19 Linköping HC 3–2 Timrå IK\n#SHL · SCA Arena\n09-22 Timrå IK 1–5 Örebro Hockey\n#SHL · SCA Arena\n09-26 Timrå IK 3–2 Djurgårdens IF (OT)\n#SHL · Monitor ERP Arena\n09-29 Brynäs IF 1–0 Timrå IK\n#SHL · Catena Arena\n10-01 Rögle BK 4–1 Timrå IK\n#SHL · SCA Arena\n10-03 Timrå IK 1–4 Skellefteå AIK\n#SHL · SCA Arena\n10-08 Timrå IK 4–1 Frölunda HC\n#SHL · Coop Norrbotten Arena\n10-10 Luleå Hockey 2–3 Timrå IK (OT)\n#SHL · SCA Arena\n10-15 Timrå IK 2–1 HV71 (OT)\n#SHL · SCA Arena\n10-17 Timrå IK 3–0 Björklöven\n#SHL · SCA Arena\n10-22 Timrå IK 0–4 Färjestad BK\n#SHL · Malmö Arena\n10-24 Malmö Redhawks 1–2 Timrå IK\n#SHL · SCA Arena\n10-29 Timrå IK 3–0 Växjö Lakers\n#SHL · SCA Arena\n10-31 Timrå IK 2–3 Luleå Hockey (SO)\n#SHL · Vida Arena\n11-12 Växjö Lakers 5–0 Timrå IK\n#SHL · Husqvarna Garden\n11-14 HV71 4–3 Timrå IK\n#SHL · SCA Arena\n11-19 Timrå IK 8–2 Örebro Hockey\n#SHL · Catena Arena\n11-21 Rögle BK 2–3 Timrå IK\n#SHL · SCA Arena\n11-26 Timrå IK 4–5 Färjestad BK (SO)\n#SHL · SCA Arena\n11-28 Timrå IK 6–0 Linköping HC\n#SHL · Scandinavium\n12-03 19:00 Frölunda HC v Timrå IK\n#SHL · Hovet\n12-05 15:15 Djurgårdens IF v Timrå IK\n#SHL · SCA Arena\n12-17 19:00 Timrå IK v Malmö Redhawks\n#SHL · SCA Arena\n12-19 18:00 Timrå IK v Björklöven\n#SHL · Monitor ERP Arena\n12-26 15:15 Brynäs IF v Timrå IK\n#SHL · SCA Arena\n12-28 19:00 Timrå IK v Skellefteå AIK\n#SHL · Coop Norrbotten Arena\n12-30 19:00 Luleå Hockey v Timrå IK\n#SHL · Löfbergs Arena\n01-02 15:15 Färjestad BK v Timrå IK\n#SHL · Malmö Arena\n01-05 19:00 Malmö Redhawks v Timrå IK\n#SHL · Behrn Arena\n01-07 19:00 Örebro Hockey v Timrå IK\n#SHL · SCA Arena\n01-09 15:15 Timrå IK v Linköping HC\n#SHL · SCA Arena\n01-14 19:00 Timrå IK v Rögle BK\n#SHL · Visionite Arena\n01-16 15:15 Björklöven v Timrå IK\n#SHL · SCA Arena\n01-21 19:00 Timrå IK v Brynäs IF\n#SHL · SCA Arena\n01-23 15:15 Timrå IK v HV71\n#SHL · Hovet\n01-28 19:00 Djurgårdens IF v Timrå IK\n#SHL · Skellefteå Kraft Arena\n01-30 18:00 Skellefteå AIK v Timrå IK\n#SHL · SCA Arena\n02-02 19:00 Timrå IK v Växjö Lakers\n#SHL · Scandinavium\n02-04 19:00 Frölunda HC v Timrå IK\n#SHL · SCA Arena\n02-06 15:15 Timrå IK v Luleå Hockey\n#SHL · Saab Arena\n02-16 19:00 Linköping HC v Timrå IK\n#SHL · SCA Arena\n02-18 19:00 Timrå IK v Brynäs IF\n#SHL · SCA Arena\n02-20 18:00 Timrå IK v Djurgårdens IF\n#SHL · Löfbergs Arena\n02-25 19:00 Färjestad BK v Timrå IK\n#SHL · Visionite Arena\n02-27 15:15 Björklöven v Timrå IK\n#SHL · SCA Arena\n03-02 19:00 Timrå IK v Frölunda HC\n#SHL · Behrn Arena\n03-04 19:00 Örebro Hockey v Timrå IK\n#SHL · Vida Arena\n03-06 15:15 Växjö Lakers v Timrå IK\n#SHL · SCA Arena\n03-09 19:00 Timrå IK v Malmö Redhawks\n#SHL · SCA Arena\n03-11 19:00 Timrå IK v Rögle BK\n#SHL · Husqvarna Garden\n03-13 18:00 HV71 v Timrå IK\n#SHL · Skellefteå Kraft Arena\n03-16 19:00 Skellefteå AIK v Timrå IK","ten":"#Grand Slam\n2027-01-17 Australian Open starts (main draw)\n2027-01-30 Australian Open: women’s final\n2027-01-31 Australian Open: men’s final\n2027-05-23 Roland Garros starts (main draw)\n2027-06-05 Roland Garros: women’s final\n2027-06-06 Roland Garros: men’s final\n2027-06-28 Wimbledon starts\n2027-07-10 Wimbledon: women’s final\n2027-07-11 Wimbledon: men’s final\n2027-08-29 US Open starts (main draw)\n2027-09-11 US Open: women’s final\n2027-09-12 US Open: men’s final"};
+const EMBSRC=[
+{k:'bi',label:'Biathlon World Cup: ProXCskiing calendar (Aftonbladet’s file was empty)',url:'https://www.proxcskiing.com/biathlon/biathlon-world-cup-calendar-for-the-2026-2027-winter-season/'},
+{k:'bi',label:'Biathlon World Championships 2027 (Otepää): Sportbibeln',url:'https://www.sportbibeln.se/skidor/skidskytte-vm-2027-alla-tavlingar-tv-tider-och-resultat/'},
+{k:'xc',label:'Cross-country World Cup: Expressen',url:'https://www.expressen.se/sport/langdskidor/varldscupen-i-langdskidor-20262027--tv-kanal-och-tavlingar/'},
+{k:'xc',label:'Cross-country World Championships 2027 (Falun): VMskidor.se',url:'https://vmskidor.se/'}];
+for(const k in EMB){let pl='';EMB[k].split('\n').forEach(l=>{if(l[0]=='#'){pl=l.slice(1);return}
+const m=l.match(/^(?:(\d{4})-)?(\d\d)-(\d\d) (?:(\d\d:\d\d) )?(.*)$/);if(!m)return;
+E.push({c:k,d:(m[1]||(+m[2]>=8?2026:2027))+'-'+m[2]+'-'+m[3],t:m[4]||'',n:m[5],p:pl})});
+ST[k]='saved ('+E.filter(e=>e.c===k).length+')'}
+srt();
+$('src').innerHTML=Object.keys(SRC).map(k=>`<li>${esc(nm(k))}: <a href="${esc(SRC[k].url)}" target="_blank" rel="noopener">${esc(SRC[k].label)}</a></li>`).join('');
+$('emb').innerHTML=EMBSRC.map(x=>`<li>${esc(C[x.k][0])}: <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a></li>`).join('');
+/* ---- phone view: one day at a time, swipe to change day ---- */
+let mday=tk,mdir=0;
+const addD=(k,n)=>{const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return key(d.getFullYear(),d.getMonth(),d.getDate())};
+const DMIN='2026-09-01',DMAX='2027-12-31',ORDER=['bi','xc','bvb','se1','se2','hb','dt','tik','jun','ten'],TEAMC=['bvb','se1','se2','hb','dt','tik','jun'];
+function mrow(e){let main,score='',st=e.t||'–';
+const m=TEAMC.includes(e.c)&&e.n.match(/^(.+?) (v|\d+–\d+) (.+?)(?: \((OT|SO)\))?$/);
+if(m){main=`<div class="tm">${esc(m[1])}</div><div class="tm">${esc(m[3])}</div>`;
+if(m[2]!=='v'){const s=m[2].split('–');score=`<b>${s[0]}</b><b>${s[1]}</b>`;st='FT'+(m[4]?' '+m[4]:'')}}
+else main=`<div class="tt">${esc(e.n)}</div>`;
+return `<div class="mr"><div class="mt">${st}</div><div class="mm">${main}${e.p?`<small>${esc(e.p)}</small>`:''}</div><div class="ms">${score}</div></div>`}
+function mrender(){const el=$('mob');if(!el)return;
+const days=[-3,-2,-1,0,1,2,3].map(n=>addD(mday,n));
+const strip=days.map(k=>{const d=new Date(k+'T12:00:00'),cs=[...new Set(E.filter(e=>e.d===k).map(e=>e.c))].slice(0,4);
+return `<button class="sd${k===mday?' on':''}${k===tk?' tdy':''}" data-d="${k}"><span>${d.toLocaleDateString('en-GB',{weekday:'short'})}</span><b>${d.getDate()}</b><i class="dd">${cs.map(c=>`<s style="--c:var(${C[c][1]})"></s>`).join('')}</i></button>`}).join('');
+const d=new Date(mday+'T12:00:00'),rel=mday===tk?'Today':mday===addD(tk,1)?'Tomorrow':mday===addD(tk,-1)?'Yesterday':d.toLocaleDateString('en-GB',{weekday:'long'});
+const evs=E.filter(e=>e.d===mday);let body='';
+ORDER.forEach(c=>{const g=evs.filter(e=>e.c===c);if(!g.length)return;
+body+=`<section class="mg"><h3 style="--c:var(${C[c][1]});--ct:var(${C[c][1]}-t)"><span class="ib">${IC[c]}</span>${esc(C[c][0])}</h3>${g.map(mrow).join('')}</section>`});
+if(!body){const nx=E.filter(e=>e.d>mday).map(e=>e.d).sort()[0];
+body=`<div class="mempty"><b>No events on this day</b>Swipe left or right to change day${nx?`<br><button data-d="${nx}">Next: ${new Date(nx+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}</button>`:''}</div>`}
+el.innerHTML=`<div class="mtop"><button id="mp" aria-label="Previous day">‹</button><div class="mtitle"><b>${rel}</b><small>${d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</small></div><button id="mn" aria-label="Next day">›</button></div>${mday!==tk?`<button class="mtoday" data-d="${tk}">Today</button>`:''}<div class="strip">${strip}</div><div class="mlist${mdir>0?' sl1':mdir<0?' sl2':''}">${body}</div>`;mdir=0}
+function mgo(n){const k=addD(mday,n);if(k<DMIN||k>DMAX)return;mday=k;mdir=n;mrender()}
+$('mob').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='mp')mgo(-1);else if(b.id==='mn')mgo(1);else if(b.dataset.d){mdir=b.dataset.d>mday?1:-1;mday=b.dataset.d;mrender()}});
+let tx=0,ty=0;
+$('mob').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('mob').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)mgo(dx<0?1:-1)},{passive:true});
+{const _r=render;render=function(){_r();mrender()}}
+Object.keys(SRC).forEach(load);
+
+
+
+chips();render();
+</script>
+</body>
+</html>
