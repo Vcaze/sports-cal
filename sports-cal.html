@@ -253,15 +253,16 @@ if(el.classList.contains('footballbox')){const q=s=>cl(el.querySelector(s)?.text
 const tm=getTime(d,q('.ftime'));out.push({c:k,d:tm.d,t:tm.t,n:(q('.fhome')+' – '+q('.faway')).slice(0,90),p:head})}});
 return out}
 function parseDarts(doc,k){const out=[];
-doc.querySelectorAll('table.wikitable').forEach(tb=>{const rows=[...tb.rows];if(!rows.length||!/session/i.test(rows[0].textContent))return;
-const tm=cl(rows[0].textContent).match(/\((\d{1,2}):(\d{2})\s*GMT\)/);if(!tm)return;
+doc.querySelectorAll('table.wikitable').forEach(tb=>{const rows=[...tb.rows],caption=cl(tb.caption?.textContent);
+const session=caption.match(/\b(Afternoon|Evening) session\b/i),tm=caption.match(/\((\d{1,2}):(\d{2})\s*GMT\)/i);
+if(!rows.length||!session||!tm)return;
 const d=pd(cl(tb.closest('.hidden-begin')?.querySelector('.hidden-title')?.textContent));if(!d)return;
+const games=rows.slice(1).map(tr=>[...tr.cells].map(x=>cl(x.textContent))).filter(c=>/^\d{1,3}$/.test(c[0]||''));
 let round='';
-rows.slice(1).forEach(tr=>{const c=[...tr.cells].map(x=>cl(x.textContent));if(!/^\d{2}$/.test(c[0]))return;
-let r=c.slice(1);if(/^\d$/.test(r[0])){round=r[0];r=r.slice(1)}
+games.forEach((c,i)=>{let r=c.slice(1);if(/^(?:\d+|QF|SF|F)$/i.test(r[0]||'')){round=r[0];r=r.slice(1)}
 const p1=r[0],sc=r[1],p2=r[2];if(!p1||!p2)return;
 const t=getTime(d,tm[1]+':'+tm[2]+' UTC+0');
-out.push({c:k,d:t.d,t:t.t,n:p1+' '+(sc?sc:'v')+' '+p2,p:'World Championship · Round '+round})})});
+out.push({c:k,d:t.d,t:t.t,n:p1+' '+(sc?sc:'v')+' '+p2,p:'World Championship · Round '+round+' · Game '+(i+1)+' of '+games.length+' · '+session[1]+' session'})})});
 return out}
 function parseHockey(doc,k){const out=[],tz=cl(doc.body.textContent).match(/All times are local[^(]*\(\s*UTC\s*([−-])\s*(\d+)/),off=tz?tz[1]+tz[2]:'−6';let head='';
 doc.querySelectorAll('h2,h3,h4,table.vevent').forEach(el=>{
